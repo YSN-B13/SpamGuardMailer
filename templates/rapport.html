@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+    <section class="rapport-section">
+        <div class="rapport-container">
+            <div class="rapport-header">
+                <div class="result-badge {{ 'spam' if rapport.Label == 'SPAM' else 'ham' }}">
+                    <i class="fas fa-{{ 'exclamation-triangle' if rapport.Label == 'SPAM' else 'check-circle' }}"></i>
+                    {{ rapport.Label }}
+                </div>
+                <h1 class="rapport-title">Analysis Report</h1>
+            </div>
+            <div class="rapport-card">
+                <div class="rapport-card-header">
+                    <i class="fas fa-chart-pie"></i>
+                    Detection Metrics
+                </div>
+                <div class="rapport-card-body">
+                    <div class="metric-row">
+                        <span class="metric-label">
+                            <i class="fas fa-tag"></i> Classification
+                        </span>
+                        <span class="metric-value" style="color: {{ '#dc3545' if rapport.Label == 'SPAM' else '#28a745' }}">
+                            {{ rapport.Label }}
+                        </span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">
+                            <i class="fas fa-percentage"></i> Spam Probability
+                        </span>
+                        <span class="metric-value">{{ "%.2f"|format(rapport.Probability * 100) }}%</span>
+                    </div>
+                    <div class="probability-bar">
+                        <div class="probability-fill {{ 'spam' if rapport.Label == 'SPAM' else 'ham' }}" 
+                             style="width: {{ rapport.Probability * 100 }}%"></div>
+                    </div>
+                    <div class="metric-row" style="margin-top: 1rem;">
+                        <span class="metric-label">
+                            <i class="fas fa-signal"></i> Confidence Level
+                        </span>
+                        <span class="confidence-indicator confidence-{{ rapport.Confidence|lower }}">
+                            <i class="fas fa-{{ 'check' if rapport.Confidence == 'High' else 'adjust' if rapport.Confidence == 'Medium' else 'question' }}"></i>
+                            {{ rapport.Confidence }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="rapport-card">
+                <div class="rapport-card-header" style="background: #6c757d;">
+                    <i class="fas fa-envelope"></i>
+                    Analyzed Content
+                </div>
+                <div class="rapport-card-body">
+                    <div class="email-preview">
+                        <div class="email-preview-label">Email Text</div>
+                        <div class="email-preview-text">{{ email }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rapport-actions">
+                <a href="{{ url_for('Detect_spam') }}" class="btn btn-primary">
+                    <i class="fas fa-redo"></i> Analyze Another
+                </a>
+                <a href="{{ url_for('homepage') }}" class="btn btn-outline">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

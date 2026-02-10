@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">SpamGuardMailer is live</span>
+            <h1 class="hero-title">
+                Smart Email Automation & Spam Detection Powered by <span class="highlight">Mathematics</span>
+            </h1>
+            <p class="hero-intro">
+                Automate your email workflows and accurately detect spam using advanced mathematical models and intelligent analysis. Built for speed, accuracy, and scalability.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('login') }}" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Emails</a>
+                <a href="{{ url_for('Detect_spam') }}" class="btn btn-outline"><i class="fas fa-shield-alt"></i> Test an Email</a>
+            </div>
+        </div>
+        <div class="hero-bg-pattern" aria-hidden="true"></div>
+    </header>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+    <section class="detect-section">
+        <div class="detect-container">
+            <div class="detect-header">
+                <div class="detect-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1 class="detect-title">MailerTester</h1>
+                <p class="detect-subtitle">Analyze your email content with our advanced spam detection algorithm</p>
+            </div>
+            <div class="detect-form">
+                {% if error %}
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>{{ error }}</span>
+                </div>
+                {% endif %}
+                <form method="POST" action="{{ url_for('Detect_spam') }}">
+                    <div class="form-group">
+                        <label class="form-label" for="email">Paste your email content here:</label>
+                        <textarea 
+                            class="form-textarea" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter email subject and body text to analyze for spam indicators..."
+                            required
+                        ></textarea>
+                    </div>
+                    <button type="submit" class="btn-detect">
+                        <i class="fas fa-search"></i> Analyze Email
+                    </button>
+                </form>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <div class="feature-title">Naive Bayes</div>
+                    <div class="feature-desc">Proven machine learning algorithm</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="feature-title">Instant Results</div>
+                    <div class="feature-desc">Real-time spam detection</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="feature-title">Probability Score</div>
+                    <div class="feature-desc">Detailed confidence metrics</div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "SpamGuard Mailer" }}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='Css/base.css') }}">
+
+    {% if custom_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='Css/' + custom_css + '.css') }}">
+    {% endif %}
+
+    {% block head %}
+    {% endblock %}
+
+</head>
+
+<body>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="logo"><a href="{{ url_for('homepage') }}">SpamGuard<span>Mailer</span></a></div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('homepage') }}" class="{% if request.endpoint == 'homepage' %}active{% endif %}" aria-current="{% if request.endpoint == 'homepage' %}page{% endif %}">Homepage</a></li>
+            <li><a href="{{ url_for('Send_email') }}" class="{% if request.endpoint == 'Send_email' %}active{% endif %}">MailerSender</a></li>
+            <li><a href="{{ url_for('Detect_spam') }}" class="{% if request.endpoint == 'Detect_spam' %}active{% endif %}">MailerTester</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SpamGuard Mailer. All rights reserved</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='JS/base.js') }}"></script>
+</body>
+
+</html>

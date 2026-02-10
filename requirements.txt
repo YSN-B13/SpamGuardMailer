@@ -1,0 +1,32 @@
+# Web Framework
+Flask>=2.3.0
+flask-sqlalchemy>=3.0.0
+flask-dance>=7.0.0
+
+# Database
+SQLAlchemy>=2.0.0
+
+# Scheduling
+APScheduler>=3.10.0
+
+# Google Generative AI
+google-generativeai>=0.3.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Environment Management
+python-dotenv>=1.0.0
+
+# Email
+email-validator>=2.0.0
+
+# Timezone
+pytz>=2023.3
+
+# Security & Auth (for flask-dance/google auth)
+requests>=2.31.0
+
+# Production Server (optional but recommended)
+gunicorn>=21.0.0

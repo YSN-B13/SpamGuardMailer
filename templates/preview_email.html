@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+    <section class="preview-section">
+        <div class="preview-container">
+            <div class="preview-header">
+                <div class="preview-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h1 class="preview-title">Review Your Email</h1>
+            </div>
+            <div class="preview-card">
+                <div class="preview-card-header">
+                    <i class="fas fa-envelope"></i> Email Preview
+                </div>
+                <div class="preview-card-body">
+                    <div class="preview-field">
+                        <div class="preview-label">From</div>
+                        <div class="preview-value">{{ sender_email }}</div>
+                    </div>
+                    
+                    <div class="preview-field">
+                        <div class="preview-label">To</div>
+                        <div class="preview-value">{{ to }}</div>
+                    </div>
+                    
+                    <div class="preview-field">
+                        <div class="preview-label">Subject</div>
+                        <div class="preview-value">{{ subject }}</div>
+                    </div>
+                    
+                    <div class="preview-field">
+                        <div class="preview-label">Message</div>
+                        <div class="preview-body">{{ body }}</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Edit Form -->
+            <form method="POST" action="{{ url_for('Send_email') }}" id="editForm" style="display: none;">
+                <input type="hidden" name="to" value="{{ to }}">
+                <input type="hidden" name="subject" value="{{ subject }}">
+                <input type="hidden" name="body" value="{{ body }}">
+            </form>
+            <!-- Schedule Form -->
+            <form method="POST" action="{{ url_for('schedule') }}" id="scheduleForm" style="display: none;">
+                <input type="hidden" name="to" value="{{ to }}">
+                <input type="hidden" name="subject" value="{{ subject }}">
+                <input type="hidden" name="body" value="{{ body }}">
+            </form>
+            <!-- Send Form -->
+            <form method="POST" action="{{ url_for('send_email_confirm') }}" id="sendForm" style="display: none;">
+                <input type="hidden" name="to" value="{{ to }}">
+                <input type="hidden" name="subject" value="{{ subject }}">
+                <input type="hidden" name="body" value="{{ body }}">
+            </form>
+            <div class="preview-actions">
+                <button type="button" class="btn btn-outline" onclick="document.getElementById('editForm').submit();">
+                    <i class="fas fa-arrow-left"></i> Edit
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('scheduleForm').submit();">
+                    <i class="fas fa-clock"></i> Schedule
+                </button>
+                <button type="button" class="btn btn-primary" id="sendBtn" onclick="submitSend();">
+                    <i class="fas fa-paper-plane"></i> Send Now
+                </button>
+            </div>
+        </div>
+    </section>
+    <script>
+        function submitSend() {
+            const btn = document.getElementById('sendBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            document.getElementById('sendForm').submit();
+        }
+    </script>
+{% endblock %}
