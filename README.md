@@ -144,17 +144,8 @@ MYSQL_HOST=localhost
    - Add **Authorized redirect URI**: `http://127.0.0.1:5000/login/google/authorized`
 5. Copy **Client ID** and **Client Secret** to your `.env` file
 
-### Step 6: Initialize Database
 
-```bash
-# Create database tables
-python
->>> from app import db
->>> db.create_all()
->>> exit()
-```
-
-### Step 7: Run the Application
+### Step 6: Run the Application
 
 ```bash
 python app.py
